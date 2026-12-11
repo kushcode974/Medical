@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  /* Exact Official MedPass Color Palette (SS.zip & Reference Swatches) */
+  --color-background: #f4faff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-light-blue: #e6f6ff;
+  --color-blue-accent: #c9e7f7;
+
+  --color-primary-brand: #004f45;
+  --color-primary-hover: #003b33;
+
+  --color-text-primary: #001f2a;
+  --color-text-secondary: #546067;
+  --color-border: #bec9c5;
+  --color-border-hover: #8f9f9a;
+
+  --color-info: #004f45;
+  --color-info-background: #e6f6ff;
+  --color-success: #004f45;
+  --color-success-background: #dff5ec;
+  --color-warning: #6b4200;
+  --color-warning-background: #f8edd2;
+  --color-danger: #ba1a1a;
+  --color-danger-background: #fff1f2;
+
+  /* Surfaces & Backgrounds (mapped strictly to canonical tokens) */
+  --bg-canvas: var(--color-background);
+  --bg-surface: var(--color-surface);
+  --bg-subtle: var(--color-surface-muted);
+  --bg-light-blue: var(--color-light-blue);
+  --bg-blue-accent: var(--color-blue-accent);
+  --bg-sage-tint: var(--color-success-background);
+  --bg-lavender-tint: var(--color-light-blue);
+
+  /* Brand & Interactive */
+  --brand-primary: var(--color-primary-brand);
+  --brand-primary-hover: var(--color-primary-hover);
+  --brand-primary-soft: var(--color-success-background);
+  --brand-primary-soft-text: var(--color-primary-brand);
+
+  --brand-secondary: #004f45;
+  --brand-secondary-hover: #003b33;
+  --brand-secondary-soft: var(--color-light-blue);
+  --brand-secondary-soft-text: var(--color-text-primary);
+
+  /* Typography & Borders */
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-secondary);
+  --border-subtle: var(--color-border);
+  --border-strong: var(--color-border);
+  --border-hover: var(--color-border-hover);
+  --focus-ring: var(--color-primary-brand);
+
+  /* Semantic & Clinical Urgency */
+  --status-verified-bg: var(--color-success-background);
+  --status-verified-border: #9bd6be;
+  --status-verified-text: var(--color-success);
+
+  --status-info-bg: var(--color-info-background);
+  --status-info-border: var(--color-blue-accent);
+  --status-info-text: var(--color-info);
+
+  --status-caution-bg: var(--color-warning-background);
+  --status-caution-border: #dfc384;
+  --status-caution-text: var(--color-warning);
+
+  --status-error-bg: var(--color-danger-background);
+  --status-error-border: #e9a2a8;
+  --status-error-text: var(--color-danger);
+  --status-error-hover: #ffe4e6;
+  --status-error-surface: #fff8f9;
+
+  --status-priority-bg: var(--color-primary-brand);
+  --status-priority-border: var(--color-primary-hover);
+  --status-priority-text: #ffffff;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-light-blue: var(--bg-light-blue);
+  --color-blue-accent: var(--bg-blue-accent);
+  --color-sage-tint: var(--bg-sage-tint);
+  --color-lavender-tint: var(--bg-lavender-tint);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-soft: var(--brand-primary-soft);
+  --color-brand-soft-text: var(--brand-primary-soft-text);
+
+  --color-medical-blue: var(--brand-secondary);
+  --color-medical-blue-hover: var(--brand-secondary-hover);
+  --color-medical-blue-soft: var(--brand-secondary-soft);
+  --color-medical-blue-soft-text: var(--brand-secondary-soft-text);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-focus: var(--focus-ring);
+
+  --color-verified-bg: var(--status-verified-bg);
+  --color-verified-border: var(--status-verified-border);
+  --color-verified-text: var(--status-verified-text);
+
+  --color-info-bg: var(--status-info-bg);
+  --color-info-border: var(--status-info-border);
+  --color-info-text: var(--status-info-text);
+
+  --color-caution-bg: var(--status-caution-bg);
+  --color-caution-border: var(--status-caution-border);
+  --color-caution-text: var(--status-caution-text);
+
+  --color-error-bg: var(--status-error-bg);
+  --color-error-border: var(--status-error-border);
+  --color-error-text: var(--status-error-text);
+  --color-error-hover: var(--status-error-hover);
+  --color-error-surface: var(--status-error-surface);
+
+  --color-priority-bg: var(--status-priority-bg);
+  --color-priority-border: var(--status-priority-border);
+  --color-priority-text: var(--status-priority-text);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consistent, accessible focus styling across all interactive elements */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,5 @@
+-- MedPass Development Seed File
+-- Intentionally empty: never commit real patient information or production credentials.
+-- To test data isolation, create two separate synthetic test accounts via Supabase Auth
+-- (e.g., patient-a@example.test and patient-b@example.test); the on_auth_user_created
+-- trigger automatically provisions one isolated public.patient_profiles row per account.
